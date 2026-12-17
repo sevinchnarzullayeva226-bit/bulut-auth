@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-            - name: Avtomatik testlar (T1-T8)
+      - name: Avtomatik testlar (T1-T8)
         shell: bash
         run: node --test --test-reporter=tap auth.test.mjs | tee report.tap
       - name: Test hisobotini saqlash
