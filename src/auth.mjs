@@ -44,7 +44,7 @@ export function verifyToken(token, secret, now) {
   if (given.length !== expected.length || !timingSafeEqual(given, expected))
     throw new AuthError('BAD_SIGNATURE');
   const payload = JSON.parse(Buffer.from(b, 'base64url').toString());
-  if (payload.exp <= now) throw new AuthError('EXPIRED');
+  if (payload.exp < now) throw new AuthError('EXPIRED');
   return payload;
 }
 
